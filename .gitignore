@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+
+# Tooling / automation artifacts
+.playwright-mcp/
+.playwright-cli/
+.claude/
+*.log
+
+# Local screenshots
+swipepipe-graph*.png
+page-*.png
