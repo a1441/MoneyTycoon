@@ -16,7 +16,7 @@ export function BottomNav() {
 
   return (
     <div className="px-2 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-2">
-      <nav className="flex items-end justify-between gap-[3px]">
+      <nav className="flex items-end justify-between gap-[2px]">
         {SCREENS.map((screen) => {
           const active = isActive(screen, location);
           return (
@@ -28,11 +28,11 @@ export function BottomNav() {
               className="flex flex-1 justify-center"
             >
               <motion.div
-                animate={{ scale: active ? 1.06 : 1 }}
-                whileTap={{ scale: 0.92 }}
+                animate={{ height: active ? 90 : 80 }}
+                whileTap={{ scale: 0.94 }}
                 transition={spring}
                 className={cn(
-                  "relative flex aspect-square w-full items-center justify-center rounded-2xl ring-1",
+                  "relative flex w-full items-center justify-center rounded-[6px] ring-1",
                   active
                     ? "bg-[#6c4cd6] ring-white/20"
                     : "bg-[#1c2138] ring-white/12",
@@ -43,7 +43,7 @@ export function BottomNav() {
                   alt={screen.label}
                   draggable={false}
                   animate={{
-                    y: active ? -16 : 0,
+                    y: active ? -11 : 0,
                     scale: active ? 1.18 : 1,
                     opacity: active ? 1 : 0.62,
                   }}
@@ -55,7 +55,7 @@ export function BottomNav() {
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute bottom-1.5 text-[11px] font-bold leading-none text-white"
+                    className="absolute bottom-3.5 text-[11px] font-bold leading-none text-white"
                   >
                     {screen.label}
                   </motion.span>
