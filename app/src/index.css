@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Neutral placeholder palette — NO game art/theme yet (scaffolding only) */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.17 0.01 260);
+  --foreground: oklch(0.95 0.005 260);
+  --card: oklch(0.21 0.012 260);
+  --card-foreground: oklch(0.95 0.005 260);
+  --primary: oklch(0.62 0.13 260);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.27 0.012 260);
+  --secondary-foreground: oklch(0.92 0.005 260);
+  --muted: oklch(0.25 0.01 260);
+  --muted-foreground: oklch(0.68 0.01 260);
+  --accent: oklch(0.3 0.02 260);
+  --accent-foreground: oklch(0.95 0.005 260);
+  --destructive: oklch(0.62 0.2 25);
+  --border: oklch(0.3 0.012 260);
+  --input: oklch(0.3 0.012 260);
+  --ring: oklch(0.62 0.13 260);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    color: var(--foreground);
+    font-family:
+      "Fredoka", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background:
+      radial-gradient(
+        120% 75% at 50% 0%,
+        #1d2747 0%,
+        #131a30 45%,
+        #0b0f1c 100%
+      );
+  }
+}
+
+/* ── Game UI panel system (pure CSS, no images) ───────────────────────── */
+:root {
+  --gp-gold-hi: #ffe6a0;
+  --gp-gold: #e0a233;
+  --gp-gold-lo: #9c5e1a;
+  --gp-blue-hi: #4f7fe0;
+  --gp-blue: #2347a8;
+  --gp-blue-lo: #0e1f5e;
+  --gp-recess-hi: #16276a;
+  --gp-recess-lo: #050b24;
+  --gp-neon: 90, 170, 255;
+}
+
+@layer components {
+  /* Gold beveled outer frame */
+  .gp-frame {
+    padding: 4px;
+    border-radius: 1.4rem;
+    background: linear-gradient(
+      180deg,
+      var(--gp-gold-hi) 0%,
+      var(--gp-gold) 45%,
+      var(--gp-gold-lo) 100%
+    );
+    box-shadow:
+      0 5px 0 0 rgba(0, 0, 0, 0.45),
+      0 12px 20px -8px rgba(0, 0, 0, 0.65),
+      inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  }
+
+  /* Glossy blue face */
+  .gp-face {
+    position: relative;
+    border-radius: 1.05rem;
+    background: linear-gradient(
+      180deg,
+      var(--gp-blue-hi) 0%,
+      var(--gp-blue) 48%,
+      var(--gp-blue-lo) 100%
+    );
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.4),
+      inset 0 -8px 14px rgba(0, 0, 0, 0.5);
+  }
+  /* Top gloss sheen */
+  .gp-face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(255, 255, 255, 0) 60%
+    );
+    pointer-events: none;
+  }
+
+  /* Recessed slot (apply rounded-full / rounded-2xl via utility) */
+  .gp-slot {
+    background: radial-gradient(
+      circle at 50% 32%,
+      var(--gp-recess-hi) 0%,
+      var(--gp-recess-lo) 82%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow:
+      inset 0 3px 7px rgba(0, 0, 0, 0.75),
+      inset 0 -2px 3px rgba(255, 255, 255, 0.05),
+      0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+  .gp-slot--active {
+    box-shadow:
+      inset 0 3px 7px rgba(0, 0, 0, 0.75),
+      inset 0 0 10px rgba(var(--gp-neon), 0.55),
+      0 0 0 1px rgba(var(--gp-neon), 0.5);
+  }
+
+  /* Neon glow ring (center main button) */
+  .gp-glow {
+    background: radial-gradient(circle, #0c1f50 0%, #04102c 80%);
+    border: 4px solid rgba(var(--gp-neon), 0.95);
+    box-shadow:
+      0 0 10px 1px rgba(var(--gp-neon), 0.75),
+      0 0 22px 6px rgba(var(--gp-neon), 0.4),
+      inset 0 0 12px rgba(var(--gp-neon), 0.45);
+  }
+  .gp-glow--active {
+    box-shadow:
+      0 0 14px 3px rgba(var(--gp-neon), 0.95),
+      0 0 30px 10px rgba(var(--gp-neon), 0.55),
+      inset 0 0 16px rgba(var(--gp-neon), 0.6);
+  }
+
+  /* Simple faceted gem crest (pure clip-path) */
+  .gp-crest {
+    width: 26px;
+    height: 20px;
+    clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%);
+    background: linear-gradient(160deg, #bfe4ff 0%, #4f9bff 45%, #1f4fc0 100%);
+    box-shadow:
+      0 0 8px 2px rgba(var(--gp-neon), 0.7),
+      inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  }
+}
+
+.font-display {
+  font-family: "Luckiest Guy", "Fredoka", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Accessibility / production: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
